@@ -1,0 +1,38 @@
+openapi: 3.0.1
+info:
+  title: MicroPay API
+  version: 1.0.0
+servers:
+  - url: https://api.micropay.example
+security:
+  - jwtAuth: []
+paths:
+  /usuarios:
+    get:
+      security:
+        - jwtAuth: []
+      x-amazon-apigateway-integration:
+        type: http_proxy
+        httpMethod: GET
+        uri: http://micropay-ingress/usuarios
+  /pagos:
+    post:
+      security:
+        - jwtAuth: []
+      x-amazon-apigateway-integration:
+        type: http_proxy
+        httpMethod: POST
+        uri: http://micropay-ingress/pagos
+components:
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-amazon-apigateway-authorizer:
+        type: jwt
+        identitySource: "$request.header.Authorization"
+        jwtConfiguration:
+          audience:
+            - micropay-clients
+          issuer: https://cognito-idp.<region>.amazonaws.com/<user-pool-id>

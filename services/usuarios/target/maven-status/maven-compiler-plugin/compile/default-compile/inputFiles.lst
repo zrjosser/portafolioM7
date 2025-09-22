@@ -1,0 +1,10 @@
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/UsuariosApplication.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/config/AppConfig.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/domain/User.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/repository/InMemoryUserRepository.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/repository/UserRepository.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/service/UserService.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/web/GlobalExceptionHandler.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/web/UserController.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/web/dto/CreateUserRequest.java
+/Users/exjzara/Desktop/m3l1/M7L1/services/usuarios/src/main/java/com/micropay/usuarios/web/dto/UpdateUserRequest.java

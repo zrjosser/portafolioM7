@@ -1,0 +1,10 @@
+com/micropay/usuarios/repository/InMemoryUserRepository.class
+com/micropay/usuarios/web/GlobalExceptionHandler.class
+com/micropay/usuarios/web/dto/CreateUserRequest.class
+com/micropay/usuarios/config/AppConfig.class
+com/micropay/usuarios/domain/User.class
+com/micropay/usuarios/service/UserService.class
+com/micropay/usuarios/UsuariosApplication.class
+com/micropay/usuarios/web/dto/UpdateUserRequest.class
+com/micropay/usuarios/web/UserController.class
+com/micropay/usuarios/repository/UserRepository.class

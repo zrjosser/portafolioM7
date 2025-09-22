@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: com.micropay.usuarios.service.UserServiceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.132 s <<< FAILURE! -- in com.micropay.usuarios.service.UserServiceTest
+com.micropay.usuarios.service.UserServiceTest.creaUsuarioExitosamente -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.micropay.usuarios.domain.User.getId()" because "created" is null
+	at com.micropay.usuarios.service.UserServiceTest.creaUsuarioExitosamente(UserServiceTest.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

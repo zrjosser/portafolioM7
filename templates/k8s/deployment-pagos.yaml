@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-pagos
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ms-pagos
+  template:
+    metadata:
+      labels:
+        app: ms-pagos
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: pagos
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/ms-pagos:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+              ephemeral-storage: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+              ephemeral-storage: "2Gi"
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: RESILIENCE4J_CONFIG
+              value: "/config/resilience4j.yml"
+          volumeMounts:
+            - name: config
+              mountPath: /config
+      volumes:
+        - name: config
+          configMap:
+            name: ms-pagos-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-pagos
+spec:
+  type: ClusterIP
+  selector:
+    app: ms-pagos
+  ports:
+    - port: 80
+      targetPort: 8080

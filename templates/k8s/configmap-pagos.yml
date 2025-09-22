@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-pagos-config
+  namespace: default
+data:
+  resilience4j.yml: |
+    resilience4j:
+      circuitbreaker:
+        instances:
+          pagos-notificaciones:
+            registerHealthIndicator: true
+            failureRateThreshold: 50
+            slidingWindowSize: 20
+            minimumNumberOfCalls: 10
+            waitDurationInOpenState: 15s
+            permittedNumberOfCallsInHalfOpenState: 5
+      retry:
+        instances:
+          pagos-notificaciones:
+            maxAttempts: 3
+            waitDuration: 200ms
+      bulkhead:
+        instances:
+          pagos-notificaciones:
+            maxConcurrentCalls: 20
+            maxWaitDuration: 0

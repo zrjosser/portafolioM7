@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-usuarios
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ms-usuarios
+  template:
+    metadata:
+      labels:
+        app: ms-usuarios
+      annotations:
+        # ejemplo: registro en Cloud Map via external-dns o controlador específico
+        # external-dns.alpha.kubernetes.io/hostname: usuarios.svc.local
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: usuarios
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/ms-usuarios:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+              ephemeral-storage: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+              ephemeral-storage: "2Gi"
+            # opcional: ephemeral storage requests/limits
+            # ephemeral-storage: "1Gi"
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-usuarios
+spec:
+  type: ClusterIP
+  selector:
+    app: ms-usuarios
+  ports:
+    - port: 80
+      targetPort: 8080
